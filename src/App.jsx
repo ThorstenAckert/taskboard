@@ -9,7 +9,7 @@ function App() {
   console.log(x);
   return (
     <main className="board">
-      <h1>My Task-Board</h1>
+      <h1>Task-Board</h1>
     </main>
   );
 }

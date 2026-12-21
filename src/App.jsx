@@ -1,17 +1,25 @@
-//import { useState } from 'react'
-//import heroImg from './assets/hero.png'
-//import reactLogo from './assets/react.svg'
-//import viteLogo from './assets/vite.svg'
-//import './App.css'
+/* Projekt TaskCard */
+
+import { createBrowserRouter, RouterProvider } from "react-router";
+import Layout from "./Layout";
+import BoardSeite from "./seiten/BoardSeite";
+import InfoSeite from "./seiten/InfoSeite";
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    Component: Layout,
+    children: [
+      { index: true, Component: BoardSeite },
+      { path: "info", Component: InfoSeite },
+    ],
+  },
+]);
 
 function App() {
-  var x = "y";
-  console.log(x);
-  return (
-    <main className="board">
-      <h1>Task-Board</h1>
-    </main>
-  );
+  return <RouterProvider router={router} />;
 }
 
 export default App;
+
+//{ /* KOMMENTAR IN JSX-Struktur (Hier: Innerhalb von return(...)) />*/ }

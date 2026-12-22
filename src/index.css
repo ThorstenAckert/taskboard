@@ -167,3 +167,13 @@ body {
   color: #ffffff;
   background: #2563eb;
 }
+
+.hinweis {
+  padding: 24px 8px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.hinweis--fehler {
+  color: #b91c1c;
+}

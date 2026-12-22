@@ -1,45 +1,49 @@
 /* Projekt TaskCard */
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { rangVon } from "../lib/prioritaeten";
+import { tasksLaden, taskAendern, taskAnlegen } from "../lib/api";
 import TaskFilter from "../components/TaskFilter";
 import TaskForm from "../components/TaskForm";
 import TaskList from "../components/TaskList";
 import TaskStats from "../components/TaskStats";
 
-const startTasks = [
-  { id: "1", title: "Kaffee kaufen", done: false, priority: "normal" },
-  { id: "2", title: "Abgabe vorbereiten", done: true, priority: "hoch" },
-  { id: "3", title: "Rechnung zahlen", done: false, priority: "niedrig" },
-];
-
 function BoardSeite() {
-  const [tasks, setTasks] = useState(() => {
-    const gespeichert = localStorage.getItem("taskboard");
-    return gespeichert ? JSON.parse(gespeichert) : startTasks;
-  });
   const [filter, setFilter] = useState("alle");
+  const queryClient = useQueryClient();
 
-  useEffect(() => {
-    localStorage.setItem("taskboard", JSON.stringify(tasks));
-  }, [tasks]);
+  const {
+    data: tasks,
+    isPending,
+    isError,
+    error,
+  } = useQuery({
+    queryKey: ["tasks"],
+    queryFn: tasksLaden,
+  });
+
+  const aendern = useMutation({
+    mutationFn: ({ id, felder }) => taskAendern(id, felder),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["tasks"] }),
+  });
+
+  const anlegen = useMutation({
+    mutationFn: (task) => taskAnlegen(task),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["tasks"] }),
+  });
+
+  if (isPending) return <p className="hinweis">Aufgaben werden geladen …</p>;
+  if (isError)
+    return <p className="hinweis hinweis--fehler">{error.message}</p>;
 
   function handleToggle(id) {
-    setTasks(
-      tasks.map((task) =>
-        task.id === id ? { ...task, done: !task.done } : task,
-      ),
-    );
+    const task = tasks.find((t) => t.id === id);
+    aendern.mutate({ id, felder: { done: !task.done } });
   }
 
   function handleAdd(titel, prioritaet) {
-    const neu = {
-      id: crypto.randomUUID(),
-      title: titel,
-      done: false,
-      priority: prioritaet,
-    };
-    setTasks([...tasks, neu]);
+    anlegen.mutate({ title: titel, done: false, priority: prioritaet });
   }
 
   const sichtbar = tasks

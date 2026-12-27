@@ -1,3 +1,12 @@
+# Projekt TaskBoard
+
+Verwalten von Aufgaben mit Titel, Priorität und Fälligkeitsdatum.
+
+Suchfunktionn nach Titel.
+Sortierung nach Alle/Offen/Erledigt sowie Fälligkeitsdatum/Priorität/Titel(A-Z).
+
+================================================================================
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

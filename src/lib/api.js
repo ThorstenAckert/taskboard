@@ -1,5 +1,3 @@
-/* Projekt TaskCard */
-
 const BASIS = import.meta.env.VITE_API_BASIS ?? "http://localhost:3001";
 
 async function anfrage(pfad, optionen) {
@@ -29,5 +27,11 @@ export function taskAendern(id, felder) {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(felder),
+  });
+}
+
+export function taskLoeschen(id) {
+  return anfrage("/tasks/" + id, {
+    method: "DELETE",
   });
 }

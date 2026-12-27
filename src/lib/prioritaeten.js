@@ -1,5 +1,3 @@
-/* Projekt TaskCard */
-
 export const PRIORITAETEN = [
   { wert: "niedrig", text: "Niedrig", rang: 1 },
   { wert: "normal", text: "Normal", rang: 2 },

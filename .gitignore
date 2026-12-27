@@ -1,5 +1,3 @@
-# Projekt TaskCard
-
 # Logs
 logs
 *.log
@@ -14,6 +12,8 @@ node_modules
 dist
 dist-ssr
 *.local
+db.json.example
+index.*.css
 
 # Editor directories and files
 .vscode/*

@@ -1,8 +1,6 @@
-/* Projekt TaskCard */
-
 import TaskCard from "./TaskCard";
 
-function TaskList({ tasks, onToggle }) {
+function TaskList({ tasks, onToggle, onDelete, onEdit }) {
   if (tasks.length === 0) {
     return (
       <p className="task-list__leer">
@@ -16,10 +14,14 @@ function TaskList({ tasks, onToggle }) {
       {tasks.map((task) => (
         <TaskCard
           key={task.id}
+          id={task.id}
           title={task.title}
           done={task.done}
           priority={task.priority}
+          dueDate={task.dueDate}
           onToggle={() => onToggle(task.id)}
+          onDelete={() => onDelete(task.id)}
+          onEdit={onEdit}
         />
       ))}
     </ul>

@@ -17,6 +17,27 @@
       "title": "Rechnung zahlen",
       "done": false,
       "priority": "niedrig"
+    },
+    {
+      "title": "veraltet",
+      "done": false,
+      "priority": "hoch",
+      "dueDate": "2026-12-25",
+      "id": "mIjnNkxW89o"
+    },
+    {
+      "title": "morgen",
+      "done": false,
+      "priority": "niedrig",
+      "dueDate": "2026-12-28",
+      "id": "ny5V4eiVgzo"
+    },
+    {
+      "title": "heute",
+      "done": false,
+      "priority": "normal",
+      "dueDate": "2026-12-27",
+      "id": "giR4nAWgQ8A"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

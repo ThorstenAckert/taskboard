@@ -1,5 +1,3 @@
-/* Projekt TaskCard */
-
 function TaskStats({ tasks }) {
   const offen = tasks.filter((task) => !task.done).length;
 

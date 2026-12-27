@@ -1,5 +1,3 @@
-/* Projekt TaskCard */
-
 function InfoSeite() {
   return (
     <div className="info">

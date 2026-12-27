@@ -1,23 +1,24 @@
-/* Projekt TaskCard */
-
 import { useState } from "react";
 import { PRIORITAETEN } from "../lib/prioritaeten";
 
 function TaskForm({ onAdd }) {
   const [titel, setTitel] = useState("");
   const [prioritaet, setPrioritaet] = useState("normal");
+  const [faelligAm, setFaelligAm] = useState("");
 
   function handleSubmit(event) {
     event.preventDefault();
     if (titel.trim() === "") return;
-    onAdd(titel.trim(), prioritaet);
+    onAdd(titel.trim(), prioritaet, faelligAm);
     setTitel("");
     setPrioritaet("normal");
+    setFaelligAm("");
   }
 
   function handleKeyDown(event) {
     if (event.key === "Escape") {
       setTitel("");
+      setFaelligAm("");
     }
   }
 
@@ -42,6 +43,17 @@ function TaskForm({ onAdd }) {
           </option>
         ))}
       </select>
+
+      <label className="task-form__date-label">
+        Fällig am
+        <input
+          className="task-form__date"
+          type="date"
+          value={faelligAm}
+          onChange={(event) => setFaelligAm(event.target.value)}
+        />
+      </label>
+
       <button className="task-form__button" type="submit">
         Hinzufügen
       </button>

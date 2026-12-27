@@ -1,5 +1,3 @@
-/* Projekt TaskCard */
-
 import { NavLink, Outlet } from "react-router";
 
 function Layout() {

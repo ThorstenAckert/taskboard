@@ -1,5 +1,3 @@
-/* Projekt TaskCard */
-
 const FILTER = [
   { wert: "alle", text: "Alle" },
   { wert: "offen", text: "Offen" },
